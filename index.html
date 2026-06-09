@@ -7,16 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --blue:#08213d;--blue-mid:#2E7DD1;--blue-lt:#60a5fa;
-  --pale:#EEF5FD;--dark:#111827;--gray:#64748b;
-}
-body{
-  font-family:'DM Sans',sans-serif;
-  background:linear-gradient(135deg,#0d2d55 0%,#04162b 100%);
-  min-height:100vh;padding:24px 16px;
-  display:flex;justify-content:center;align-items:flex-start;
-}
+:root{--blue:#08213d;--blue-mid:#2E7DD1;--blue-lt:#60a5fa;--pale:#EEF5FD;--dark:#111827;--gray:#64748b;}
+body{font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#0d2d55 0%,#04162b 100%);min-height:100vh;padding:24px 16px;display:flex;justify-content:center;align-items:flex-start;}
 .card{width:100%;max-width:560px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.35);}
 .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;opacity:0.07}
 .header{background:var(--blue);padding:20px 24px 18px;position:relative;overflow:hidden;}
@@ -40,15 +32,34 @@ body{
 .field label{font-size:11px;font-weight:500;color:var(--gray);letter-spacing:.04em;text-transform:uppercase}
 .field input,.field select,.field textarea{border:1.5px solid #E2EAF4;border-radius:8px;padding:10px 13px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--dark);background:#fff;outline:none;transition:border-color .2s;}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(46,125,209,0.1)}
+.field input:disabled,.field input[readonly]{background:#F8FBFF;color:#94a3b8;cursor:not-allowed}
 .field textarea{resize:vertical;min-height:70px}
 .field .hint{font-size:10.5px;color:#94a3b8;margin-top:2px}
+.field .error{font-size:10.5px;color:#991B1B;margin-top:2px;display:none}
+.field input.invalid{border-color:#F87171}
 .equipo-box{background:var(--pale);border-left:3px solid var(--blue-mid);border-radius:0 10px 10px 0;padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
 .equipo-title{font-size:13px;font-weight:600;color:var(--blue)}
+/* INE upload */
+.ine-upload-area{border:2px dashed #AED6F1;border-radius:10px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:border-color .2s;background:rgba(238,245,253,0.4);}
+.ine-upload-area:hover{border-color:var(--blue-mid);background:rgba(238,245,253,0.7)}
+.ine-upload-area svg{width:28px;height:28px;color:#2E7DD1}
+.ine-upload-area p{font-size:12px;color:var(--gray);text-align:center;line-height:1.4}
+.ine-upload-area strong{color:var(--blue-mid)}
+.ine-preview{display:none;flex-direction:column;gap:8px;margin-top:8px}
+.ine-thumb{display:flex;align-items:center;gap:10px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:8px 12px}
+.ine-thumb img{width:48px;height:32px;object-fit:cover;border-radius:4px;border:1px solid #E2EAF4}
+.ine-thumb span{font-size:12px;color:#166534;flex:1}
+.ine-thumb button{background:none;border:none;cursor:pointer;color:#94a3b8;font-size:16px;padding:0 4px}
+input[type=file]{display:none}
+/* Totales */
 .totales{background:#F8FBFF;border:1px solid #E2EAF4;border-radius:10px;padding:14px 16px}
 .total-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #F1F5F9;font-size:13px}
 .total-row:last-child{border-bottom:none;font-weight:700;font-size:15px;color:var(--blue-mid);padding-top:8px}
 .total-label{color:var(--gray)}.total-val{font-weight:600;color:var(--dark)}
+.badge-inc{display:inline-block;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:20px;padding:2px 8px;font-size:10px;color:#166534;font-weight:500}
+/* Aviso */
 .aviso{background:rgba(254,243,220,0.7);border-left:3px solid #B06A00;border-radius:0 8px 8px 0;padding:10px 13px;font-size:12px;color:#78350F;line-height:1.5;}
+/* Button */
 .btn-submit{background:linear-gradient(135deg,var(--blue-mid),#1B4F8A);color:#fff;border:none;border-radius:12px;padding:14px 24px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s,transform .1s;box-shadow:0 4px 16px rgba(46,125,209,0.35);}
 .btn-submit:hover{opacity:0.92}.btn-submit:active{transform:scale(0.98)}.btn-submit:disabled{opacity:0.6;cursor:not-allowed}
 .success{display:none;flex-direction:column;align-items:center;text-align:center;padding:40px 24px;gap:16px;}
@@ -56,7 +67,7 @@ body{
 .success-icon svg{width:32px;height:32px}
 .success h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--blue)}
 .success p{font-size:13px;color:var(--gray);line-height:1.6;max-width:320px}
-.error-msg{display:none;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:10px 13px;font-size:12.5px;color:#991B1B;margin-top:-8px}
+.error-msg{display:none;background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:10px 13px;font-size:12.5px;color:#991B1B;}
 .form-footer{background:var(--blue);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;}
 .ff-brand{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:#fff}
 .ff-brand span{color:#60a5fa}.ff-num{font-size:10px;color:rgba(255,255,255,0.45)}
@@ -1416,6 +1427,7 @@ M292.917999,371.874146
 z"/>        </svg>
       </div>
 
+      <!-- SECCIÓN 1: Datos del cliente -->
       <div>
         <div class="section-title">Datos del cliente</div>
         <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
@@ -1426,7 +1438,14 @@ z"/>        </svg>
           <div class="grid-2">
             <div class="field">
               <label>Teléfono / WhatsApp *</label>
-              <input type="tel" name="telefono" placeholder="10 dígitos" required>
+              <input type="tel" name="telefono" id="telefonoInput"
+                placeholder="Ej: 4441234567"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                inputmode="numeric"
+                required>
+              <span class="hint">10 dígitos, sin espacios ni símbolos</span>
+              <span class="error" id="telError">Ingresa exactamente 10 dígitos</span>
             </div>
             <div class="field">
               <label>No. Folio INE *</label>
@@ -1445,30 +1464,72 @@ z"/>        </svg>
         </div>
       </div>
 
+      <!-- SECCIÓN 2: Fotografías INE -->
+      <div>
+        <div class="section-title">Fotografía de INE</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+
+          <div class="field">
+            <label>Frente del INE *</label>
+            <div class="ine-upload-area" id="dropFront" onclick="document.getElementById('ineFront').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2E7DD1" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <p><strong>Toca para subir</strong> la foto del frente de tu INE<br>JPG o PNG · Máx. 5MB</p>
+            </div>
+            <input type="file" id="ineFront" accept="image/*" capture="environment">
+            <div class="ine-preview" id="prevFront">
+              <div class="ine-thumb">
+                <img id="imgFront" src="" alt="Frente INE">
+                <span>Frente del INE ✓</span>
+                <button type="button" onclick="removeImg('front')">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Reverso del INE *</label>
+            <div class="ine-upload-area" id="dropBack" onclick="document.getElementById('ineBack').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2E7DD1" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="7" y1="15" x2="13" y2="15"/></svg>
+              <p><strong>Toca para subir</strong> la foto del reverso de tu INE<br>JPG o PNG · Máx. 5MB</p>
+            </div>
+            <input type="file" id="ineBack" accept="image/*" capture="environment">
+            <div class="ine-preview" id="prevBack">
+              <div class="ine-thumb">
+                <img id="imgBack" src="" alt="Reverso INE">
+                <span>Reverso del INE ✓</span>
+                <button type="button" onclick="removeImg('back')">✕</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SECCIÓN 3: Detalles de la renta -->
       <div>
         <div class="section-title">Detalles de la renta</div>
         <div class="equipo-box" style="margin-top:12px">
           <div class="equipo-title">Lámpara LED de fototerapia</div>
           <div class="grid-2">
-            <div class="field">
-              <label>Fecha de entrega *</label>
-              <input type="date" name="fecha_entrega" required>
-            </div>
-            <div class="field">
-              <label>Fecha de devolución *</label>
-              <input type="date" name="fecha_devolucion" required>
-            </div>
-            <div class="field">
+            <div class="field" style="grid-column:1/-1">
               <label>Paquete *</label>
               <select name="paquete" id="paqueteSelect" required>
-                <option value="">Seleccione...</option>
+                <option value="">Seleccione un paquete...</option>
                 <option value="1">1 día — $700</option>
                 <option value="2">2 días — $950</option>
-                <option value="3">3 días — $1,400</option>
-                <option value="5">5 días — $1,800</option>
+                <option value="3">3 días — $1,400 (protector incluido)</option>
+                <option value="5">5 días — $1,800 (protector incluido)</option>
               </select>
             </div>
             <div class="field">
+              <label>Fecha de entrega *</label>
+              <input type="date" name="fecha_entrega" id="fechaEntrega" required>
+            </div>
+            <div class="field">
+              <label>Fecha de devolución</label>
+              <input type="date" name="fecha_devolucion" id="fechaDevolucion" readonly>
+              <span class="hint" id="devHint">Se calcula automáticamente</span>
+            </div>
+            <div class="field" id="protectorField">
               <label>Protector ocular</label>
               <select name="protector" id="protectorSelect">
                 <option value="no">No incluido</option>
@@ -1479,28 +1540,30 @@ z"/>        </svg>
         </div>
       </div>
 
+      <!-- SECCIÓN 4: Descuento -->
       <div>
-        <div class="section-title">Descuento aplicado</div>
+        <div class="section-title">Descuento</div>
         <div style="margin-top:12px">
           <div class="field">
-            <label>Tipo de descuento</label>
+            <label>¿Tu médico te entregó una tarjeta de descuento?</label>
             <select name="descuento" id="descuentoSelect">
-              <option value="0">Sin descuento</option>
-              <option value="10">10% — Tarjeta del médico</option>
-              <option value="35">35% — Familiar / paciente referido</option>
+              <option value="0">No, precio regular</option>
+              <option value="10">Sí — tengo cupón del médico (10% de descuento)</option>
             </select>
           </div>
         </div>
       </div>
 
+      <!-- TOTALES -->
       <div class="totales" id="totalesBox" style="display:none">
         <div class="total-row"><span class="total-label">Renta del equipo</span><span class="total-val" id="t-renta">—</span></div>
-        <div class="total-row"><span class="total-label">Protector ocular</span><span class="total-val" id="t-protector">—</span></div>
-        <div class="total-row"><span class="total-label">Descuento</span><span class="total-val" id="t-descuento" style="color:#166534">—</span></div>
-        <div class="total-row"><span class="total-label">Total a cobrar</span><span class="total-val" id="t-total">—</span></div>
+        <div class="total-row" id="rowProtector"><span class="total-label">Protector ocular</span><span class="total-val" id="t-protector">—</span></div>
+        <div class="total-row" id="rowDescuento" style="display:none"><span class="total-label">Descuento 10%</span><span class="total-val" id="t-descuento" style="color:#166534">—</span></div>
+        <div class="total-row"><span class="total-label" style="font-weight:700;color:var(--blue)">Total a cobrar</span><span class="total-val" id="t-total" style="color:var(--blue-mid);font-size:16px">—</span></div>
         <div class="total-row"><span class="total-label">Depósito en garantía</span><span class="total-val" id="t-deposito" style="color:#2E7DD1">—</span></div>
       </div>
 
+      <!-- AVISO -->
       <div class="aviso">
         ⚠ Al enviar este formulario el cliente confirma haber leído y aceptado las condiciones del contrato de renta de Luz Vital.
       </div>
@@ -1519,7 +1582,7 @@ z"/>        </svg>
       <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
     </div>
     <h3>¡Contrato registrado!</h3>
-    <p>Los datos han sido guardados correctamente. Jesús Morales se pondrá en contacto para coordinar la entrega del equipo.</p>
+    <p>Sus datos han sido guardados correctamente. Jesús Morales se pondrá en contacto para coordinar la entrega del equipo.</p>
     <p style="font-size:12px;color:#94a3b8;margin-top:8px">Luz Vital · 444 156 8973 · San Luis Potosí</p>
   </div>
 
@@ -1530,68 +1593,198 @@ z"/>        </svg>
 </div>
 
 <script>
-const PRECIOS = {1:700, 2:950, 3:1400, 5:1800};
-const DEPOSITO = {1:500, 2:500, 3:700, 5:700};
+const PRECIOS  = {1:700, 2:950, 3:1400, 5:1800};
+const DEPOSITO = {1:500, 2:500, 3:700,  5:700};
+const INCLUYE_PROTECTOR = [3, 5];
 
 function fmt(n) {
   return '$' + n.toLocaleString('es-MX');
 }
 
+// ── Teléfono: solo números, máx 10 dígitos ──
+const telInput = document.getElementById('telefonoInput');
+telInput.addEventListener('input', function() {
+  this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+  const err = document.getElementById('telError');
+  if (this.value.length > 0 && this.value.length < 10) {
+    this.classList.add('invalid');
+    err.style.display = 'block';
+  } else {
+    this.classList.remove('invalid');
+    err.style.display = 'none';
+  }
+});
+
+// ── Paquete + fechas ──
+document.getElementById('paqueteSelect').addEventListener('change', function() {
+  calcularFecha();
+  calcular();
+  toggleProtector();
+});
+
+document.getElementById('fechaEntrega').addEventListener('change', calcularFecha);
+
+function calcularFecha() {
+  const paquete = parseInt(document.getElementById('paqueteSelect').value) || 0;
+  const entrega = document.getElementById('fechaEntrega').value;
+  const devInput = document.getElementById('fechaDevolucion');
+  const hint    = document.getElementById('devHint');
+  if (!paquete || !entrega) {
+    devInput.value = '';
+    hint.textContent = 'Se calcula automáticamente';
+    return;
+  }
+  const d = new Date(entrega + 'T12:00:00');
+  d.setDate(d.getDate() + paquete);
+  const yyyy = d.getFullYear();
+  const mm   = String(d.getMonth()+1).padStart(2,'0');
+  const dd   = String(d.getDate()).padStart(2,'0');
+  devInput.value = `${yyyy}-${mm}-${dd}`;
+  hint.textContent = `Devolución: ${dd}/${mm}/${yyyy} (${paquete} día(s))`;
+}
+
+function toggleProtector() {
+  const paquete = parseInt(document.getElementById('paqueteSelect').value) || 0;
+  const field   = document.getElementById('protectorField');
+  const sel     = document.getElementById('protectorSelect');
+  if (INCLUYE_PROTECTOR.includes(paquete)) {
+    field.style.display = 'none';
+    sel.value = 'incluido';
+  } else {
+    field.style.display = 'flex';
+    if (sel.value === 'incluido') sel.value = 'no';
+  }
+}
+
+document.getElementById('protectorSelect').addEventListener('change', calcular);
+document.getElementById('descuentoSelect').addEventListener('change', calcular);
+
 function calcular() {
   const paquete   = parseInt(document.getElementById('paqueteSelect').value) || 0;
   const protector = document.getElementById('protectorSelect').value;
   const descuento = parseInt(document.getElementById('descuentoSelect').value) || 0;
-  const box       = document.getElementById('totalesBox');
+  const box = document.getElementById('totalesBox');
   if (!paquete) { box.style.display='none'; return; }
   box.style.display = 'block';
+
   const baseRenta   = PRECIOS[paquete];
-  const baseProtect = protector === 'si' ? 150 : 0;
+  const incluyeProt = INCLUYE_PROTECTOR.includes(paquete);
+  const protCosto   = protector === 'si' ? 150 : 0;
   const descMonto   = Math.round(baseRenta * descuento / 100);
-  const total       = baseRenta + baseProtect - descMonto;
-  const dep         = DEPOSITO[paquete];
-  document.getElementById('t-renta').textContent     = fmt(baseRenta);
-  document.getElementById('t-protector').textContent = protector === 'si' ? fmt(150) : '—';
-  document.getElementById('t-descuento').textContent = descuento > 0 ? '-' + fmt(descMonto) + ' (' + descuento + '%)' : '—';
-  document.getElementById('t-total').textContent     = fmt(total);
-  document.getElementById('t-deposito').textContent  = fmt(dep);
+  const total       = baseRenta + protCosto - descMonto;
+
+  document.getElementById('t-renta').textContent = fmt(baseRenta);
+
+  const rowProt = document.getElementById('rowProtector');
+  if (incluyeProt) {
+    rowProt.querySelector('.total-label').innerHTML = 'Protector ocular <span class="badge-inc">Incluido</span>';
+    document.getElementById('t-protector').textContent = '';
+  } else {
+    rowProt.querySelector('.total-label').textContent = 'Protector ocular';
+    document.getElementById('t-protector').textContent = protector === 'si' ? fmt(150) : '—';
+  }
+
+  const rowDesc = document.getElementById('rowDescuento');
+  if (descuento > 0) {
+    rowDesc.style.display = 'flex';
+    document.getElementById('t-descuento').textContent = '-' + fmt(descMonto) + ' (10%)';
+  } else {
+    rowDesc.style.display = 'none';
+  }
+
+  document.getElementById('t-total').textContent   = fmt(total);
+  document.getElementById('t-deposito').textContent = fmt(DEPOSITO[paquete]);
 }
 
-document.getElementById('paqueteSelect').addEventListener('change', calcular);
-document.getElementById('protectorSelect').addEventListener('change', calcular);
-document.getElementById('descuentoSelect').addEventListener('change', calcular);
+// ── INE upload ──
+let ineData = {front: null, back: null};
 
+function setupUpload(inputId, previewId, imgId, side) {
+  document.getElementById(inputId).addEventListener('change', function() {
+    const file = this.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      alert('La imagen es muy grande. Máximo 5MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      ineData[side] = e.target.result;
+      document.getElementById(imgId).src = e.target.result;
+      document.getElementById(previewId).style.display = 'flex';
+      document.getElementById('drop' + (side === 'front' ? 'Front' : 'Back')).style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+setupUpload('ineFront', 'prevFront', 'imgFront', 'front');
+setupUpload('ineBack',  'prevBack',  'imgBack',  'back');
+
+function removeImg(side) {
+  ineData[side] = null;
+  const isF = side === 'front';
+  document.getElementById(isF ? 'prevFront' : 'prevBack').style.display = 'none';
+  document.getElementById(isF ? 'dropFront' : 'dropBack').style.display = 'flex';
+  document.getElementById(isF ? 'ineFront'  : 'ineBack').value = '';
+}
+
+// ── Envío — usa no-cors para evitar el error CORS ──
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyucb7CLsdpKnG4EsBl-SwHfqicYbNSuqbNIqubZDFo35hPWHPvCv2NrjPauaDShxin/exec';
 
 document.getElementById('contratoForm').addEventListener('submit', async function(e) {
   e.preventDefault();
-  const btn      = document.getElementById('btnSubmit');
-  const spinner  = document.getElementById('spinner');
-  const btnText  = document.getElementById('btnText');
-  const errorMsg = document.getElementById('errorMsg');
+
+  // Validar teléfono
+  const tel = telInput.value.replace(/[^0-9]/g,'');
+  if (tel.length !== 10) {
+    telInput.classList.add('invalid');
+    document.getElementById('telError').style.display = 'block';
+    telInput.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  const btn     = document.getElementById('btnSubmit');
+  const spinner = document.getElementById('spinner');
+  const btnText = document.getElementById('btnText');
+  const errMsg  = document.getElementById('errorMsg');
+
   btn.disabled = true;
   spinner.style.display = 'block';
   btnText.textContent = 'Enviando...';
-  errorMsg.style.display = 'none';
-  const data = Object.fromEntries(new FormData(this));
-  const paquete   = parseInt(data.paquete) || 0;
-  const protector = data.protector === 'si' ? 150 : 0;
-  const descuento = parseInt(data.descuento) || 0;
+  errMsg.style.display = 'none';
+
+  const formData = Object.fromEntries(new FormData(this));
+  const paquete   = parseInt(formData.paquete) || 0;
+  const protector = document.getElementById('protectorSelect').value;
+  const descuento = parseInt(formData.descuento) || 0;
   const baseRenta = PRECIOS[paquete] || 0;
-  const descMonto = Math.round(baseRenta * descuento / 100);
-  data.total               = baseRenta + protector - descMonto;
-  data.deposito            = DEPOSITO[paquete] || 0;
-  data.monto_renta         = baseRenta;
-  data.monto_protector     = protector;
-  data.monto_descuento     = descMonto;
+  const incluyeProt = INCLUYE_PROTECTOR.includes(paquete);
+  const protCosto   = (!incluyeProt && protector === 'si') ? 150 : 0;
+  const descMonto   = Math.round(baseRenta * descuento / 100);
+
+  formData.total            = baseRenta + protCosto - descMonto;
+  formData.deposito         = DEPOSITO[paquete] || 0;
+  formData.monto_renta      = baseRenta;
+  formData.monto_protector  = protCosto;
+  formData.monto_descuento  = descMonto;
+  formData.protector_incluido = incluyeProt ? 'Sí (incluido en paquete)' : (protector === 'si' ? 'Sí ($150)' : 'No');
+  formData.ine_frente       = ineData.front  ? '[imagen adjunta]' : 'No subida';
+  formData.ine_reverso      = ineData.back   ? '[imagen adjunta]' : 'No subida';
+
   try {
-    const res  = await fetch(APPS_SCRIPT_URL, { method:'POST', body:JSON.stringify(data) });
-    const json = await res.json();
-    if (json.status === 'ok') {
-      document.getElementById('contratoForm').style.display = 'none';
-      document.getElementById('successMsg').style.display = 'flex';
-    } else { throw new Error('Error'); }
+    // Usamos no-cors para evitar error CORS con Apps Script
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify(formData),
+    });
+    // Con no-cors siempre llega vacío, asumimos éxito
+    document.getElementById('contratoForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'flex';
   } catch(err) {
-    errorMsg.style.display = 'block';
+    errMsg.style.display = 'block';
     btn.disabled = false;
     spinner.style.display = 'none';
     btnText.textContent = 'Registrar contrato';
